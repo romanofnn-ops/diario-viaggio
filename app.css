@@ -33,6 +33,8 @@ p { margin:5px 0 0; font-size:14px; line-height:1.5; }
 .split { display:flex; justify-content:space-between; align-items:baseline; gap:10px; font-weight:800; font-size:12px; }
 a.map { display:inline-block; margin-top:8px; font-size:12px; font-weight:800; color:var(--accent-dark); text-decoration:none; border-bottom:2px solid currentColor; }
 .lock { margin:auto; width:100%; max-width:340px; padding:24px; }
+.lock .show { display:block; font-size:14px; margin:0 0 12px; }
+.lock .show input { width:auto; margin:0 6px 0 0; }
 .lock input { width:100%; font:16px var(--font); padding:12px; border:2px solid var(--text); background:#fff; margin:14px 0 10px; }
 .lock button { width:100%; height:46px; }
 .error { color:var(--accent-dark); min-height:20px; font-weight:800; }

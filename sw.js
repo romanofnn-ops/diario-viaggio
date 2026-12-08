@@ -1,5 +1,5 @@
 // __VERSIONE__ viene sostituito da costruisci.js: a ogni nuova build la cache si rinnova.
-const CACHE = 'india-47e565408e85';
+const CACHE = 'india-4550ec6030a3';
 const FILES = ['./', 'index.html', 'app.css', 'app.js', 'dati.enc.json', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', e => {

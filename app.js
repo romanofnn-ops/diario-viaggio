@@ -41,23 +41,28 @@ async function decrypt(key, box) {
 }
 
 function lockScreen(box) {
-  const input = h('input', { type: 'password', autocomplete: 'current-password', 'aria-label': 'Password', placeholder: 'Password' });
+  const input = h('input', { type: 'password', autocomplete: 'current-password', 'aria-label': 'Password', placeholder: 'Password',
+    autocapitalize: 'none', autocorrect: 'off', spellcheck: 'false' });
+  const show = h('label', { class: 'show' }, h('input', { type: 'checkbox',
+    onchange: e => { input.type = e.target.checked ? 'text' : 'password'; } }), ' Mostra la password');
   const error = h('p', { class: 'error', role: 'alert' });
   const button = h('button', { class: 'primary', type: 'submit' }, 'Apri');
   const form = h('form', { class: 'lock', onsubmit: async e => {
     e.preventDefault();
     button.disabled = true;
     error.textContent = '';
+    let key, data;
     try {
-      const key = await deriveKey(input.value.trim(), box);
-      const data = await decrypt(key, box);
-      await store('readwrite', s => s.put({ key, salt: box.salt }, 'key')).catch(() => {});
-      app(data);
+      key = await deriveKey(input.value.normalize('NFC').trim(), box);
+      data = await decrypt(key, box);
     } catch {
       error.textContent = 'Password errata.';
       button.disabled = false;
+      return;
     }
-  } }, h('h1', null, 'Viaggio in India'), h('p', null, 'Inserisci la password di famiglia.'), input, button, error);
+    await store('readwrite', s => s.put({ key, salt: box.salt }, 'key')).catch(() => {});
+    app(data);
+  } }, h('h1', null, 'Viaggio in India'), h('p', null, 'Inserisci la password di famiglia.'), input, show, button, error);
   root.replaceChildren(form);
 }
 
